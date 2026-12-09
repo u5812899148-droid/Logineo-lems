@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b18"><title>LOGINEO.LEMS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="shell">
+  <header><a class="logo" href="#" onclick="return false">LOGINEO<span>.</span>LEMS</a><div id="accountArea"><span id="coinBalance">🪙 — L-Coins</span><button class="ghost" id="logoutBtn" hidden>Abmelden</button></div></header>
+  <section id="authView" class="auth card">
+    <div><p class="eyebrow">DEIN GAMING HUB</p><h1>Spielen. Sammeln. Aufsteigen.</h1><p class="muted">Melde dich an oder erstelle dein kostenloses Konto.</p></div>
+    <div class="authform"><div class="tabs"><button class="tab active" data-tab="login">Anmelden</button><button class="tab" data-tab="signup">Registrieren</button></div>
+      <label>E-Mail<input id="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+      <label>Passwort<input id="password" type="password" autocomplete="current-password" placeholder="Mindestens 8 Zeichen"></label>
+      <label id="usernameWrap" hidden>Spielername<input id="username" maxlength="18" placeholder="Dein Spielername"></label>
+      <button class="primary wide" id="authSubmit">Anmelden</button><p class="hint" id="authMessage"></p>
+    </div>
+  </section>
+  <div id="appView" hidden>
+    <nav id="nav">
+      <button class="navbtn active" data-page="lobby">🏠 Lobby</button><button class="navbtn" data-page="games">🎮 Spiele</button>
+      <button class="navbtn" data-page="shop">🛍️ Shop</button><button class="navbtn" data-page="profile">👤 Profil</button>
+      <button class="navbtn adminOnly" data-page="admin" hidden>🛡️ Admin</button>
+    </nav>
+    <main>
+      <section id="page-lobby" class="page">
+        <div class="hero card"><div><p class="eyebrow">WILLKOMMEN ZURÜCK</p><h1 id="welcome">Deine Lobby.</h1><p class="muted">Triff andere Spieler und starte deine nächste Runde.</p></div><div class="bigavatar" id="myAvatar">🧑‍🚀</div></div>
+        <div class="columns"><div class="card"><h2>Spieler online <span class="live">● LIVE</span></h2><div id="onlinePlayers" class="stack"><p class="muted">Lade Lobby …</p></div></div>
+        <div class="card"><h2>Dein Überblick</h2><div class="stats"><div><b id="statGames">0</b><small>Spiele</small></div><div><b id="statWins">0</b><small>Siege</small></div><div><b id="statCoins">0</b><small>L-Coins</small></div></div><p class="muted">Dein Starter-Skin ist bereits freigeschaltet.</p></div></div>
+      </section>
+      <section id="page-games" class="page" hidden><div class="sectionhead"><div><p class="eyebrow">ARCADE</p><h1>Spiele</h1></div></div>
+        <div class="gamegrid">
+          <article class="gamecard"><div class="gameicon">⭕</div><h3>Tic Tac Toe</h3><p>Spiele lokal gegen einen einfachen Computergegner.</p><button class="primary" data-game="ttt">Spielen</button></article>
+          <article class="gamecard"><div class="gameicon">🧠</div><h3>Memory</h3><p>Finde alle Kartenpaare.</p><button class="primary" data-game="memory">Spielen</button></article>
+          <article class="gamecard"><div class="gameicon">🐍</div><h3>Snake</h3><p>Sammle Punkte und knacke deinen Rekord.</p><button class="primary" data-game="snake">Spielen</button></article>
+          <article class="gamecard"><div class="gameicon">♟️</div><h3>Schach</h3><p>Schachbereich wird als nächstes mit Online-Partien erweitert.</p><span class="soon">Online-Schach folgt</span></article>
+        </div><div id="gameStage" class="card gameStage" hidden><div class="stagehead"><h2 id="gameTitle">Spiel</h2><button class="ghost" id="closeGame">Schließen</button></div><div id="gameContent"></div></div>
+      </section>
+      <section id="page-shop" class="page" hidden><p class="eyebrow">KOSMETISCHE ITEMS</p><h1>Skin-Shop</h1><p class="muted">Skins sind rein optisch und geben keinen Spielvorteil.</p><div id="shopItems" class="shopgrid"></div></section>
+      <section id="page-profile" class="page" hidden><p class="eyebrow">DEIN KONTO</p><h1>Profil</h1><div class="card profilecard"><div class="bigavatar" id="profileAvatar">🧑‍🚀</div><div class="profilefields"><label>Spielername<input id="profileName" maxlength="18"></label><button class="primary" id="saveProfile">Profil speichern</button><p class="hint" id="profileMessage"></p></div></div></section>
+      <section id="page-admin" class="page" hidden><p class="eyebrow">NUR FÜR BERECHTIGTE ADMINS</p><h1>Admin-Konsole</h1><div class="card"><h2>Spieler verwalten</h2><label>Spielername oder Benutzer-ID<input id="targetUser" placeholder="Spieler suchen (exakte UUID)"></label><label>Grund<input id="banReason" placeholder="Grund der Maßnahme"></label><label>Bann-Dauer in Stunden<input id="banHours" type="number" min="1" max="8760" value="24"></label><button class="danger" id="banBtn">Spieler bannen</button><hr><h2>L-Coins anpassen</h2><label>Änderung (+/-)<input id="coinDelta" type="number" placeholder="z. B. 100 oder -50"></label><button class="primary" id="adjustCoinsBtn">Änderung ausführen</button><hr><h2>Wartungsmodus</h2><p class="muted">Aktiviert eine Wartungsseite für normale Spieler.</p><button class="danger" id="maintenanceBtn">Wartungsmodus umschalten</button><p class="hint" id="adminMessage"></p></div></section>
+    </main>
+  </div>
+  <footer>LOGINEO.LEMS · Community-Gaming · Kein Echtgeld</footer>
+</div>
+<div id="maintenanceScreen" hidden><div class="card"><p class="eyebrow">LOGINEO.LEMS</p><h1>Wir sind gleich zurück.</h1><p>Die Website wird gerade gewartet. Bitte versuche es später erneut.</p></div></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
